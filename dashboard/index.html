@@ -4,23 +4,43 @@
 header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92;max-width:900px}
 main{max-width:1080px;margin:0 auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.kpi{font-size:30px;font-weight:700;color:var(--navy)}.lab{color:var(--mut);font-size:13px}
-h2{color:var(--navy);margin:26px 0 10px}.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.track{background:#e6eef3;border-radius:6px;height:18px}.fill{background:var(--teal);height:18px;border-radius:6px;transition:width .4s}
-button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-right:8px}button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.note{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:12px 14px;font-size:14px}
+h2{color:var(--navy);margin:26px 0 10px}.bar-row{display:grid;grid-template-columns:230px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+@media(max-width:640px){.bar-row{grid-template-columns:130px 1fr 55px}}
+.track{background:#e6eef3;border-radius:6px;height:18px}.fill{background:var(--teal);height:18px;border-radius:6px}.fill.alt{background:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.step{background:#e8f3f5;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}.arrow{color:var(--teal);font-weight:700}
-footer{color:var(--mut);font-size:13px;padding:20px;text-align:center}</style></head><body>
-<header><h1>SSIC Synchronisation</h1><p>NLP text summarisation & classification · verifying Singapore industry codes from annual reports</p></header><main>
+a{color:var(--teal)}footer{color:var(--mut);font-size:13px;padding:20px;text-align:center}</style></head><body>
+<header><h1>SSIC Synchronisation</h1><p>NLP text summarisation &amp; classification · verifying Singapore industry codes from annual reports</p></header><main>
 <div class="grid">
 <div class="card"><div class="kpi">5-digit</div><div class="lab">SSIC codes businesses must declare</div></div>
-<div class="card"><div class="kpi">5</div><div class="lab">Prediction levels: Section → Sub-class</div></div>
-<div class="card"><div class="kpi">Top 3/5</div><div class="lab">Ranked code predictions per company</div></div>
-<div class="card"><div class="kpi">Streamlit</div><div class="lab">Results + prediction + reference app</div></div></div>
-<h2>Business objective</h2><div class="card"><p>The Singapore Standard Industrial Classification (SSIC) classifies economic activity; businesses must declare an appropriate code, but diversity and complexity make accuracy hard. This team project (Ang Mei Chi, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit, Ong Wee Yang) uses NLP to <b>enhance accuracy of SSIC code verification and declaration</b>.</p></div>
-<h2>Pipeline</h2><div class="card pipe"><span class="step">Company list + annual report PDFs</span><span class="arrow">→</span><span class="step">Text summarisation (FB-BART)</span><span class="arrow">→</span><span class="step">TF-IDF / transfer-learning classification</span><span class="arrow">→</span><span class="step">Top-3 / top-5 codes per level</span><span class="arrow">→</span><span class="step">Streamlit results &amp; reference pages</span></div>
-<h2>Prediction hierarchy</h2><div class="card"><div class="bar-row"><span>Section</span><div class="track"><div class="fill" style="width:20.0%"></div></div><b>1</b></div><div class="bar-row"><span>Division</span><div class="track"><div class="fill" style="width:40.0%"></div></div><b>2</b></div><div class="bar-row"><span>Group</span><div class="track"><div class="fill" style="width:60.0%"></div></div><b>3</b></div><div class="bar-row"><span>Class</span><div class="track"><div class="fill" style="width:80.0%"></div></div><b>4</b></div><div class="bar-row"><span>Sub-class</span><div class="track"><div class="fill" style="width:100.0%"></div></div><b>5</b></div><p class="lab">Broader to finer SSIC levels; the app has a prediction and a reference page for each. Ten result workbooks compare summariser/classifier combinations at top-3 and top-5.</p></div>
-<div class="note"><b>Attribution &amp; verification:</b> public fork of the team repository (upstream yorwel/ssicsync); Michael is one of five contributors. Accuracy metrics from the Project Summary will be added after verification — none are estimated here.</div>
+<div class="card"><div class="kpi">74%</div><div class="lab">Section-level annual-report validation with FB-BART summarisation (Project Summary)</div></div>
+<div class="card"><div class="kpi">99%</div><div class="lab">Section-level validation on Department of Statistics definitions</div></div>
+<div class="card"><div class="kpi">~1,000</div><div class="lab">Categories at the finest Sub-class level</div></div></div>
+
+<h2>Business objective</h2><div class="card"><p>The Singapore Standard Industrial Classification (SSIC) classifies economic activity and feeds surveys and databases; businesses must declare an appropriate code, but the diversity of codes and complexity of business activities make accuracy hard. The project aims to <b>reduce the effort of investigating and rectifying SSIC declarations</b> and <b>accelerate processing of industry-specific information</b>: instead of a declared code with no check against the entity's business description, the target end state returns recommended SSIC codes plus a validation score, so likely misalignment can be filtered quickly for further investigation.</p></div>
+
+<h2>Pipeline</h2><div class="card pipe"><span class="step">Company list + annual report PDFs (UEN in filename)</span><span class="arrow">→</span><span class="step">Extract “Principal Activities” / “Notes to the Financial Statements”</span><span class="arrow">→</span><span class="step">FB-BART summarisation</span><span class="arrow">→</span><span class="step">Fine-tuned DistilBERT — one model per SSIC level</span><span class="arrow">→</span><span class="step">Top-3 / top-5 ranked codes</span><span class="arrow">→</span><span class="step">Streamlit results, prediction &amp; reference pages</span></div>
+<p class="lab">Training text came from the Department of Statistics (DOS) SSIC definitions and alphabetical index; annual reports were the main source of business-activity text, with organisation and LinkedIn pages explored as supplementary sources in Phase I. DistilBERT fine-tuning used Adam, learning rate 5×10<sup>−5</sup>, epsilon 1×10<sup>−8</sup>, 3 epochs and batch size 16.</p>
+
+<h2>What the team tested — and what improved</h2><div class="card">
+<p><b>Phase I — content-based recommender (Section level).</b> Adding web-scraped LinkedIn/corporate-website text to annual reports lifted validation from 36% to 56%, which the team attributed to wider, more domain-specific vocabulary.</p>
+<div class="bar-row"><span>Annual reports only</span><div class="track"><div class="fill alt" style="width:36%"></div></div><b>36%</b></div>
+<div class="bar-row"><span>+ web-scraped text</span><div class="track"><div class="fill" style="width:56%"></div></div><b>56%</b></div>
+<p><b>Phase II — fine-tuned DistilBERT.</b> Validation on DOS definitions stayed high and consistent (99% Section, 98% Division, 96% Group), while annual-report validation fell as granularity increased — error propagation from broader to finer levels. Adding FB-BART summarisation of the annual-report text improved every annual-report figure:</p>
+<table><tr><th>Validation</th><th>DOS definitions</th><th>Annual reports, no summariser</th><th>Annual reports, FB-BART summariser</th></tr>
+<tr><td>Section model</td><td>99%</td><td>69%</td><td><b>74%</b></td></tr>
+<tr><td>Group model — Section</td><td>99%</td><td>67%</td><td><b>70%</b></td></tr>
+<tr><td>Group model — Division</td><td>98%</td><td>50%</td><td><b>61%</b></td></tr>
+<tr><td>Group model — Group</td><td>96%</td><td>24%</td><td><b>40%</b></td></tr></table>
+<p class="lab">Annual-report figures assume the declared code in the annual report is correct (“Assumption AR is validated” in the Project Summary); they are validation agreement, not accuracy against an independently verified ground truth.</p></div>
+
+<h2>Prediction hierarchy</h2><div class="card"><div class="bar-row"><span>Section</span><div class="track"><div class="fill" style="width:20%"></div></div><b>1</b></div><div class="bar-row"><span>Division</span><div class="track"><div class="fill" style="width:40%"></div></div><b>2</b></div><div class="bar-row"><span>Group</span><div class="track"><div class="fill" style="width:60%"></div></div><b>3</b></div><div class="bar-row"><span>Class</span><div class="track"><div class="fill" style="width:80%"></div></div><b>4</b></div><div class="bar-row"><span>Sub-class</span><div class="track"><div class="fill" style="width:100%"></div></div><b>5</b></div>
+<p class="lab">Five DistilBERT models, one per level, each with its own Streamlit prediction and reference page. Ten result workbooks in the repository compare summariser/classifier combinations at top-3 and top-5.</p></div>
+
+<h2>Design considerations</h2><div class="card"><p>Declared SSIC codes are self-declared rather than assigned, so there is no single source of truth or validated annotated dataset to test against; entities may hold up to two codes (primary and secondary), and the SSIC list itself is refreshed every five years, so models need periodic re-fine-tuning. Annual-report layouts are irregular — tables, subsidiary listings for holding companies — and the “Notes to the Financial Statements” contain noise alongside the relevant principal-activity description, which is why targeted extraction plus summarisation mattered. The team also flagged web-scraping ethics for government use, and proposed a DistilBERT + Gemini Pro combination as the next exploration.</p></div>
+
+<h2>Team &amp; attribution</h2><div class="card"><p>A five-person team project by Ang Mei Chi, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit and Ong Wee Yang. Michael's repository is a public fork of the team repository, <a href="https://github.com/yorwel/ssicsync">yorwel/ssicsync</a>; fine-tuned models are hosted on <a href="https://huggingface.co/nusebacra">Hugging Face (nusebacra)</a> and results are visualised in the team's <a href="https://ssicsync-nwdmvmh4vzhx4yfzqphazs.streamlit.app/">Streamlit app</a>.</p>
+<p class="lab">Sources: repository README.md and Project Summary.pdf (“Achieving Harmony in Code Declarations through Web Scraping and ML”), results/ workbooks and pages/ Streamlit code.</p></div>
 </main>
 <footer>Interactive project dashboard by Michael Wong Wai Kit · Figures are taken from the project repository files cited on this page; no external data.</footer>
-<script>document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let e=document.getElementById(b.dataset.toggle);e.style.display=e.style.display==='none'?'block':'none'})</script>
 </body></html>

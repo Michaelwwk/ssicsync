@@ -1,3 +1,7 @@
+> ## 📊 [View the interactive dashboard](https://raw.githack.com/Michaelwwk/ssicsync/main/dashboard/index.html)
+>
+> Opens the rendered dashboard directly in your browser — objective, pipeline, models, charts and outcomes. (Source: [`dashboard/index.html`](dashboard/index.html))
+
 <img src="https://github.com/yorwel/ssicsync/blob/main/images/group_logo.png" width="220" height="170">
 
 # Background
