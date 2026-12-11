@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSIC Synchronisation — Michael Wong</title><style>:root{--navy:#0b2a4a;--teal:#0e7c86;--ink:#1c2b3a;--mut:#5a6b7a;--bg:#f4f7f9;--card:#fff;--line:#dbe5ec}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92;max-width:900px}
+main{max-width:1080px;margin:0 auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.kpi{font-size:30px;font-weight:700;color:var(--navy)}.lab{color:var(--mut);font-size:13px}
+h2{color:var(--navy);margin:26px 0 10px}.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.track{background:#e6eef3;border-radius:6px;height:18px}.fill{background:var(--teal);height:18px;border-radius:6px;transition:width .4s}
+button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-right:8px}button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.note{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:12px 14px;font-size:14px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.step{background:#e8f3f5;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}.arrow{color:var(--teal);font-weight:700}
+footer{color:var(--mut);font-size:13px;padding:20px;text-align:center}</style></head><body>
+<header><h1>SSIC Synchronisation</h1><p>NLP text summarisation & classification · verifying Singapore industry codes from annual reports</p></header><main>
+<div class="grid">
+<div class="card"><div class="kpi">5-digit</div><div class="lab">SSIC codes businesses must declare</div></div>
+<div class="card"><div class="kpi">5</div><div class="lab">Prediction levels: Section → Sub-class</div></div>
+<div class="card"><div class="kpi">Top 3/5</div><div class="lab">Ranked code predictions per company</div></div>
+<div class="card"><div class="kpi">Streamlit</div><div class="lab">Results + prediction + reference app</div></div></div>
+<h2>Business objective</h2><div class="card"><p>The Singapore Standard Industrial Classification (SSIC) classifies economic activity; businesses must declare an appropriate code, but diversity and complexity make accuracy hard. This team project (Ang Mei Chi, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit, Ong Wee Yang) uses NLP to <b>enhance accuracy of SSIC code verification and declaration</b>.</p></div>
+<h2>Pipeline</h2><div class="card pipe"><span class="step">Company list + annual report PDFs</span><span class="arrow">→</span><span class="step">Text summarisation (FB-BART)</span><span class="arrow">→</span><span class="step">TF-IDF / transfer-learning classification</span><span class="arrow">→</span><span class="step">Top-3 / top-5 codes per level</span><span class="arrow">→</span><span class="step">Streamlit results &amp; reference pages</span></div>
+<h2>Prediction hierarchy</h2><div class="card"><div class="bar-row"><span>Section</span><div class="track"><div class="fill" style="width:20.0%"></div></div><b>1</b></div><div class="bar-row"><span>Division</span><div class="track"><div class="fill" style="width:40.0%"></div></div><b>2</b></div><div class="bar-row"><span>Group</span><div class="track"><div class="fill" style="width:60.0%"></div></div><b>3</b></div><div class="bar-row"><span>Class</span><div class="track"><div class="fill" style="width:80.0%"></div></div><b>4</b></div><div class="bar-row"><span>Sub-class</span><div class="track"><div class="fill" style="width:100.0%"></div></div><b>5</b></div><p class="lab">Broader to finer SSIC levels; the app has a prediction and a reference page for each. Ten result workbooks compare summariser/classifier combinations at top-3 and top-5.</p></div>
+<div class="note"><b>Attribution &amp; verification:</b> public fork of the team repository (upstream yorwel/ssicsync); Michael is one of five contributors. Accuracy metrics from the Project Summary will be added after verification — none are estimated here.</div>
+</main>
+<footer>Interactive project dashboard by Michael Wong Wai Kit · Figures are taken from the project repository files cited on this page; no external data.</footer>
+<script>document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let e=document.getElementById(b.dataset.toggle);e.style.display=e.style.display==='none'?'block':'none'})</script>
+</body></html>
